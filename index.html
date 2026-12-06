@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zuka Marketing</title>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zuka">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Permanent+Marker&display=swap">
+<style>
+:root{--bg:#FAFAF6;--card:#fff;--ink:#14201B;--mute:#5B6B63;--line:#E1E6DF;--g:#0B4F3C;--g2:#E3F1EA;--y:#F5B700;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Sora,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--card)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}nav button{border:0;background:none;color:var(--mute);font:600 14px Sora,system-ui,sans-serif;padding:8px 11px;border-radius:8px;cursor:pointer}nav button.on{background:var(--g2);color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:8px 18px 60px}h1{font-size:26px;margin:0 0 8px;letter-spacing:-.5px}h2{font-size:18px;margin:0 0 10px}
+.sub,.tag{color:var(--mute)}.tag{font-size:12px}.sub{margin:0 0 20px}
+.hero{background:var(--g);color:#fff;border-radius:16px;padding:16px 22px 18px;margin-bottom:14px}.hero .bal{font-size:36px;font-weight:800;margin:0 0 10px}
+.btn{background:var(--y);color:#1b1500;border:0;font:700 14px Sora,system-ui,sans-serif;padding:10px 16px;border-radius:10px;cursor:pointer;margin:0 8px 6px 0}.btn.alt{background:var(--g);color:#fff}.btn.out{background:none;border:1px solid var(--line);color:var(--ink)}.hero .btn.out{color:#fff;border-color:#ffffff66}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}.stat b{display:block;font-size:22px}.stat span{color:var(--mute);font-size:13px}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}textarea{min-height:80px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-size:13px}.wrap{overflow-x:auto}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;align-items:center}.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--g2);font-weight:600}.pill.p{background:#FFF1CC;color:#7a5a00}.pill.x{background:#eee;color:#666}
+.note{background:var(--g2);border-radius:10px;padding:12px 14px;font-size:13px;margin-top:12px}.auth{max-width:420px;margin:26px auto}.thumb{height:120px;border-radius:8px;margin-bottom:10px;background:#0B4F3C center/cover}
+.ban{border-left:6px solid var(--y);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-weight:600;display:none;z-index:9;max-width:90%}
+.pwb{position:relative}.pwb input{padding-right:90px}.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--ink);font:600 13px Sora,system-ui,sans-serif;cursor:pointer;padding:8px}
+header{position:relative}
+.dots{border:1px solid var(--line);background:var(--card);color:var(--ink);width:42px;height:42px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mp{position:absolute;left:18px;top:58px;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0003;padding:6px;width:230px;display:flex;flex-direction:column}
+.mi{border:0;background:none;text-align:left;padding:12px 14px;border-radius:10px;font:600 15px Sora,system-ui,sans-serif;color:var(--ink);cursor:pointer}.mi.on{background:var(--g2)}
+#fab{position:fixed;right:12px;top:76px;z-index:25;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fb{width:46px;height:46px;border-radius:50%;border:2px solid var(--g);background:var(--card);color:var(--g);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px #0002;font:800 14px Sora,system-ui,sans-serif}.fb.av{background:var(--g);color:#fff}
+.fp{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #0003;padding:14px;width:250px;text-align:left}
+.otp{display:flex;gap:8px;justify-content:center}.ob{width:46px;height:56px;text-align:center;font-size:22px;font-weight:700;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0}
+#splash{position:fixed;inset:0;background:#000;z-index:100;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease;cursor:pointer}
+#splash.out{opacity:0;pointer-events:none}
+.sp-in{text-align:center;padding:0 28px;max-width:360px}
+.sp-logo{animation:spglow 2.2s ease-in-out infinite}
+@keyframes spglow{0%,100%{filter:drop-shadow(0 0 8px #F5B70040);transform:scale(1)}50%{filter:drop-shadow(0 0 26px #F5B700) drop-shadow(0 0 56px #F5B70099);transform:scale(1.05)}}
+.sp-name{color:#fff;font-weight:800;font-size:24px;letter-spacing:-.5px;margin-top:18px;opacity:0;animation:spin .8s .4s forwards}
+.sp-tx{color:#ffffffb3;font-size:15px;line-height:1.5;margin:10px 0 0;opacity:0;animation:spin .8s .8s forwards}
+@keyframes spin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sp-logo{animation:none;filter:drop-shadow(0 0 22px #F5B700)}.sp-name,.sp-tx{animation:none;opacity:1}}
+.bk{position:fixed;inset:0;background:#0007;z-index:60}
+.sh{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;z-index:61;animation:shup .3s ease;max-width:640px;margin:0 auto}
+@keyframes shup{from{transform:translateY(100%)}to{transform:none}}
+.shh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+.shb{padding:16px 20px;background:var(--bg);border-bottom:1px solid var(--line)}.shc{padding:16px 20px 8px}
+.x{border:0;background:none;font-size:22px;color:var(--ink);cursor:pointer;padding:4px 8px}
+.bar{position:relative;max-width:1000px;margin:0 auto;padding:12px 18px 0}.bar nav{display:block;margin-left:0}.bar:has(#nav:empty){display:none}
+</style>
+</head>
+<body>
+<div id="splash" role="img" aria-label="Zuka Marketing"><div class="sp-in"><svg class="sp-logo" width="132" height="132" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0A0A0A" stroke="#ffffff33"/><text x="16" y="21.5" text-anchor="middle" font-family="Sora,system-ui,sans-serif" font-weight="800" font-size="15"><tspan fill="#F5B700">Z</tspan><tspan fill="#fff">M</tspan></text></svg><div class="sp-name">Zuka Marketing</div><p class="sp-tx">Venda os seus produtos digitais e físicos para todo Moçambique.</p></div></div>
+<header><div class="logo"><svg width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Logo"><rect width="32" height="32" rx="9" fill="#0A0A0A"/><text x="16" y="21.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="15"><tspan fill="#F5B700">Z</tspan><tspan fill="#fff">M</tspan></text></svg>Zuka Marketing</div></header>
+<div class="bar"><nav id="nav"></nav></div>
+<main><div id="bn"></div><div id="app"></div></main>
+<div id="fab"></div>
+<div id="sheet"></div>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script>
+// ============ DADOS DO SEU PROJETO SUPABASE (ja preenchidos) ============
+// Supabase > Project Settings > API: "Project URL" e a chave "anon public".
+// NUNCA cole aqui a chave "service_role".
+const SUPABASE_URL = "https://jmngvsjcxvhcstlzqbuj.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_3XLlmdD3FGUDtm1XMcCoZg_i6VpjFjv";
+// ====================================================================
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const $ = s => document.querySelector(s), v = id => ($("#" + id) || { value: "" }).value.trim();
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const mt = n => Number(n || 0).toLocaleString("pt-PT", { maximumFractionDigits: 2 }) + " MT";
+const S = { view: "inicio", mode: "in", user: null, profile: null, ask: 0, k: "digital", co: null, set: { min_price: 20, min_withdraw: 300, sale_fee_pct: 8, withdraw_fee_pct: 5 } };
+const BASE = location.href.split("#")[0];
+const link = id => BASE + "#pagar-" + id;
+const TH = [["Verde", "#0B4F3C", "#E3F1EA", "#183328"], ["Azul", "#1D4ED8", "#E0EAFF", "#16264D"], ["Roxo", "#6D28D9", "#EEE5FF", "#2A1B4F"], ["Laranja", "#C2410C", "#FFE9DC", "#4A2410"], ["Vermelho", "#B91C1C", "#FDE2E2", "#4A1A1A"], ["Preto", "#374151", "#E5E7EB", "#2B3038"]];
+function applyTheme() { const t = TH[(S.profile && S.profile.theme) || 0] || TH[0], dk = false, r = document.documentElement.style; r.setProperty("--g", t[1]); r.setProperty("--g2", dk ? t[3] : t[2]) }
+async function setTh(i) { const { error } = await sb.from("profiles").update({ theme: i }).eq("id", S.user.id); if (error) return err(error); S.profile.theme = i; render() }
+function toast(m) { const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = "none", 3500) }
+function go(x) { S.view = x; S.ask = 0; S.menu = 0; S.mo = 0; S.tp = 0; if (location.hash) history.replaceState(null, "", BASE); render() }
+function pwf(id) { return `<div class="pwb"><input id="${id}" type="password"><button type="button" class="eye" aria-label="Mostrar palavra-passe" onclick="eye('${id}',this)">Mostrar</button></div>` }
+function eye(id, b) { const i = $("#" + id), s = i.type == "password"; i.type = s ? "text" : "password"; b.textContent = s ? "Esconder" : "Mostrar"; b.setAttribute("aria-label", s ? "Esconder palavra-passe" : "Mostrar palavra-passe") }
+const err = e => toast(e && e.message ? e.message : "Ocorreu um erro.");
+
+/* ---------------- Contas ---------------- */
+async function setUser(s) {
+  S.user = s ? s.user : null; S.profile = null;
+  S.perr = "";
+  if (S.user) { const { data, error } = await sb.from("profiles").select("*").eq("id", S.user.id).single(); S.profile = data; if (error) S.perr = error.message }
+}
+function erroPerfil() { return '<div class="card"><h1>Não foi possível ler o seu perfil</h1><p class="sub">' + esc(S.perr || "Sem resposta do servidor.") + '</p><button class="btn alt" onclick="retryProfile()">Tentar de novo</button></div>' }
+async function retryProfile() { await setUser((await sb.auth.getSession()).data.session); render() }
+async function doIn() { const { error } = await sb.auth.signInWithPassword({ email: v("ae"), password: $("#ap").value }); if (error) toast("E-mail ou palavra-passe incorretos.") }
+async function doUp() {
+  const n = v("an"), e = v("ae"), p = $("#ap").value;
+  if (!n || !e || p.length < 6) return toast("Escreva o nome, o e-mail e uma palavra-passe de pelo menos 6 caracteres.");
+  const { error } = await sb.auth.signUp({ email: e, password: p, options: { data: { name: n } } });
+  if (error) return err(error); S.mail = e; S.rt = Date.now(); S.mode = "vf"; render();
+}
+async function doVf() { const { error } = await sb.auth.verifyOtp({ email: S.mail, token: v("vc"), type: "signup" }); if (error) toast("Código incorreto ou expirado.") }
+async function sendCode() { const e = v("ae"); if (!e) return toast("Escreva o seu e-mail."); const { error } = await sb.auth.signInWithOtp({ email: e, options: { shouldCreateUser: false } }); if (error) return err(error); S.mail = e; S.rt = Date.now(); S.mode = "oc"; render() }
+async function doOc() { const { error } = await sb.auth.verifyOtp({ email: S.mail, token: v("vc"), type: "email" }); if (error) toast("Código incorreto ou expirado.") }
+async function doFg() { const e = v("ae"); if (!e) return toast("Escreva o seu e-mail."); const { error } = await sb.auth.resetPasswordForEmail(e); if (error) return toast(error.message.includes("rate") ? "Foram pedidos e-mails a mais. Espere cerca de uma hora e tente de novo." : error.message); S.mail = e; S.rt = Date.now(); S.mode = "rc"; render() }
+async function doRc() {
+  const p = $("#np").value; if (p.length < 6) return toast("A palavra-passe precisa de pelo menos 6 caracteres.");
+  const { error } = await sb.auth.verifyOtp({ email: S.mail, token: v("vc"), type: "recovery" }); if (error) return toast("Código incorreto ou expirado.");
+  const r = await sb.auth.updateUser({ password: p }); if (r.error) return err(r.error); toast("Palavra-passe alterada.");
+}
+async function logout() { S.ask = 0; S.mo = 0; S.mode = "in"; const { error } = await sb.auth.signOut(); if (error) { toast("Não foi possível sair agora. Tente de novo."); return } S.user = null; S.profile = null; S.fin = null; render() }
+function M(m) { S.mode = m; render() }
+const LOGO = '<svg width="44" height="44" viewBox="0 0 32 32" role="img" aria-label="Zuka Marketing"><rect width="32" height="32" rx="9" fill="#0A0A0A"/><text x="16" y="21.5" text-anchor="middle" font-family="Sora,system-ui,sans-serif" font-weight="800" font-size="15"><tspan fill="#F5B700">Z</tspan><tspan fill="#fff">M</tspan></text></svg>';
+const brand = '<div style="display:flex;justify-content:center;align-items:center;gap:10px;font-weight:800;font-size:20px;margin:6px 0 18px">' + LOGO + 'Zuka Marketing</div>';
+const PR = [[10000, "Pulseira"], [50000, "Mini placa"], [100000, "Placa grande"], [250000, "Troféu dourado"], [500000, "Placa de diamante"], [1000000, "Placa lendária"]];
+const DOTS = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="20" r="2.4"/></svg>';
+const CUP = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>';
+
+/* ---- Ecrãs de código (6 números) ---- */
+function otpSync() { const x = [...document.querySelectorAll(".ob")].map(i => i.value).join(""); $("#vc").value = x; const b = $("#vb"); if (b) b.style.opacity = x.length == 6 ? 1 : .45 }
+function ob(el) { el.value = el.value.replace(/\D/g, "").slice(0, 1); if (el.value && el.nextElementSibling) el.nextElementSibling.focus(); otpSync() }
+function obk(ev, el) { if (ev.key == "Backspace" && !el.value && el.previousElementSibling) el.previousElementSibling.focus() }
+function obp(ev) { ev.preventDefault(); const d = (ev.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6); document.querySelectorAll(".ob").forEach((x, i) => x.value = d[i] || ""); otpSync() }
+async function resend() {
+  const m = S.mode, e = S.mail; let r;
+  if (m == "vf") r = await sb.auth.resend({ type: "signup", email: e });
+  else if (m == "oc") r = await sb.auth.signInWithOtp({ email: e, options: { shouldCreateUser: false } });
+  else r = await sb.auth.resetPasswordForEmail(e);
+  if (r.error) return err(r.error); S.rt = Date.now(); toast("Pedimos outro código. Veja o seu e-mail.")
+}
+function codeScreen(m) {
+  const T = { vf: ["Confirme o seu e-mail", "doVf()", "Confirmar e criar conta"], oc: ["Entrar com código", "doOc()", "Entrar"], rc: ["Escolha a nova palavra-passe", "doRc()", "Guardar palavra-passe"] }[m];
+  const boxes = [0, 1, 2, 3, 4, 5].map(i => `<input class="ob" maxlength="1" inputmode="numeric" autocomplete="one-time-code" aria-label="Número ${i + 1}" oninput="ob(this)" onkeydown="obk(event,this)" onpaste="obp(event)">`).join("");
+  return `<div class="auth card" style="text-align:center">${brand}
+<div style="width:72px;height:72px;border-radius:50%;background:var(--g2);display:flex;align-items:center;justify-content:center;margin:0 auto 14px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+<h1 style="font-size:24px">${T[0]}</h1>
+<p class="sub" style="margin-bottom:4px">Escreva os 6 números que mandámos para</p><p style="margin:0 0 18px;font-weight:700;color:var(--ink);word-break:break-all">${esc(S.mail)}</p>
+<input id="vc" type="hidden"><div class="otp">${boxes}</div>
+${m == "rc" ? '<div style="text-align:left"><label>Nova palavra-passe</label>' + pwf("np") + "</div>" : ""}
+<br><button id="vb" class="btn alt" style="width:100%;margin:0;opacity:.45" onclick="${T[1]}">${T[2]}</button>
+<p class="tag" style="margin:14px 0 4px">Não chegou? Veja também a pasta de spam.</p>
+<button id="rs" class="btn out" style="margin:6px 0" onclick="resend()">Pedir outro código</button><br>
+<button class="btn out" style="border:0" onclick="M('in')">← Voltar</button>
+<p class="tag" style="margin-top:18px">© 2026 Zuka Marketing</p></div>`;
+}
+function V_login() {
+  const m = S.mode, f = (t, b) => `<div class="auth card">${brand}<h1 style="text-align:center;font-size:24px">${t}</h1>${b}</div>`;
+  const em = '<label>E-mail</label><input id="ae" type="email" autocomplete="email">', pw = '<label>Palavra-passe</label>' + pwf("ap");
+  const back = '<button class="btn out" onclick="M(\'in\')">Voltar</button>';
+  if (m == "vf" || m == "oc" || m == "rc") return codeScreen(m);
+  if (m == "up") return f("Criar conta", '<label>Nome</label><input id="an">' + em + pw + '<br><br><button class="btn alt" onclick="doUp()">Criar conta</button>' + back);
+  if (m == "fg") return f("Recuperar conta", '<p class="sub">Enviamos um código para o seu e-mail.</p>' + em + '<br><br><button class="btn alt" onclick="doFg()">Enviar código</button>' + back);
+  if (m == "oc0") return f("Entrar com código", '<p class="sub">Sem palavra-passe: enviamos um código para o seu e-mail.</p>' + em + '<br><br><button class="btn alt" onclick="sendCode()">Enviar código</button>' + back);
+  return f("Entrar", em + pw + '<br><br><button class="btn alt" onclick="doIn()">Entrar</button><button class="btn out" onclick="M(\'up\')">Criar conta</button><br><button class="btn out" onclick="M(\'oc0\')">Entrar com código no e-mail</button><button class="btn out" onclick="M(\'fg\')">Esqueci a palavra-passe</button>');
+}
+
+/* ---------------- Ecrãs ---------------- */
+const V = {};
+V.inicio = async () => {
+  const [{ data: bal }, { data: paid }, { data: prods }] = await Promise.all([sb.rpc("my_balance"), sb.from("orders").select("gross,paid_at").eq("status", "paid").eq("seller", S.user.id), sb.from("products").select("id").eq("active", true).eq("owner", S.user.id)]);
+  const tot = (paid || []).reduce((a, o) => a + Number(o.gross), 0);
+  const MS = [[10000, "Pulseira", "#FF5A1F", "#fff"], [50000, "Mini placa", "#1677FF", "#fff"], [100000, "Placa grande", "#F5B700", "#1b1500"], [250000, "Troféu dourado", "#C026D3", "#fff"], [500000, "Placa de diamante", "#0EA5A4", "#fff"], [1000000, "Placa lendária", "#DC2626", "#fff"]];
+  const nx = MS.find(x => tot < x[0]); let prev = 0; MS.forEach(x => { if (tot >= x[0]) prev = x[0] });
+  const pc = nx ? Math.min(100, Math.round((tot - prev) / (nx[0] - prev) * 100)) : 100;
+  const days = [], now = new Date(); now.setHours(0, 0, 0, 0);
+  for (let i = 6; i >= 0; i--) { const d = new Date(now); d.setDate(now.getDate() - i); days.push({ l: d.toLocaleDateString("pt-PT", { weekday: "short" }), a: d.getTime(), v: 0 }) }
+  (paid || []).forEach(o => { const ts = new Date(o.paid_at).getTime(); days.forEach(x => { if (ts >= x.a && ts < x.a + 864e5) x.v += Number(o.gross) }) });
+  const mx = Math.max(...days.map(x => x.v)) || 1;
+  return `<div class="hero"><small>Olá,</small><h1 style="margin:0">${esc(S.profile && S.profile.name)}</h1><div style="margin-top:6px"><small>Saldo disponível</small></div><div class="bal">${mt(bal)}</div><button class="btn" onclick="go('produtos')">Cadastrar produto</button><button class="btn out" onclick="go('saques')">Pedir saque</button></div>
+<div class="card"><h2>Vendas dos últimos 7 dias</h2><div style="display:flex;align-items:flex-end;gap:8px;height:110px">${days.map(x => `<div style="flex:1;text-align:center"><div title="${mt(x.v)}" style="height:${Math.max(3, Math.round(x.v / mx * 80))}px;background:var(--g);border-radius:6px 6px 0 0;opacity:${x.v ? 1 : .25}"></div><div class="tag">${x.l}</div></div>`).join("")}</div></div>
+<div class="stats"><div class="card stat"><span>Produtos ativos</span><b>${(prods || []).length}</b></div><div class="card stat"><span>Vendas pagas</span><b>${(paid || []).length}</b></div></div>`;
+};
+V.loja = async () => {
+  const { data } = await sb.from("products").select("*").eq("active", true).order("created_at", { ascending: false });
+  return `<h1>Loja</h1><p class="sub">Produtos ativos.</p><div class="grid">${(data || []).map(p => `<div class="card"><div class="thumb" style="background-image:url('${esc(p.cover_url || "")}')"></div><div class="tag">${p.kind == "fisico" ? "Físico" : "Digital"}</div><b>${esc(p.name)}</b><div style="font-weight:800;margin:4px 0 10px">${mt(p.price)}</div><button class="btn alt" onclick="location.hash='pagar-${p.id}'">Comprar</button>${p.owner == S.user.id ? optsHtml(p) : ""}</div>`).join("") || '<p class="tag">Ainda não há produtos.</p>'}</div>`;
+};
+V.produtos = async () => {
+  const { data } = await sb.from("products").select("*").eq("owner", S.user.id).order("created_at", { ascending: false });
+  const dig = S.k == "digital";
+  return `<h1>Produtos</h1><div class="two"><div class="card"><h2>Cadastrar produto</h2>
+<div><button class="btn ${dig ? "alt" : "out"}" onclick="S.k='digital';render()">Digital</button><button class="btn ${dig ? "out" : "alt"}" onclick="S.k='fisico';render()">Físico</button></div>
+<label>Nome</label><input id="pn"><label>Preço (mínimo ${mt(S.set.min_price)})</label><input id="pp" type="number" min="${S.set.min_price}"><label>Descrição</label><textarea id="pd"></textarea>
+${dig ? '<label>Capa do produto</label><input id="fc" type="file" accept="image/*" onchange="pv(this,\'fcn\')"><div class="tag" id="fcn"></div><label>Ficheiro PDF</label><input id="ff" type="file" accept="application/pdf" onchange="pv(this,\'ffn\')"><div class="tag" id="ffn"></div>' : '<label>Quantidade em stock</label><input id="st" type="number" min="1"><label>Fotos (mínimo 3)</label><input id="fp" type="file" accept="image/*" multiple onchange="pv(this,\'fpn\')"><div class="tag" id="fpn"></div>'}
+<br><br><button class="btn alt" onclick="saveProduct()">Cadastrar produto</button><div class="note">O produto fica ativo no mesmo instante.</div></div>
+<div class="card"><h2>Os meus produtos</h2>${(data || []).map(p => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div class="row"><b>${esc(p.name)}</b><span><span class="pill ${p.active ? "" : "x"}">${p.active ? (p.stock === 0 ? "Esgotado" : "Ativo") : "Pausado"}</span> ${mt(p.price)}</span></div>
+<div class="row" style="padding:2px 0"><a href="#pagar-${p.id}" style="color:#1D4ED8;text-decoration:underline;word-break:break-all">Abrir link de venda</a><button class="btn out" style="margin:0;padding:6px 14px;display:inline-flex;align-items:center;gap:6px" aria-label="Mais opções" onclick="menu('${p.id}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="20" r="2.6"/></svg>Opções</button></div>${S.menu == p.id ? `<div class="card" style="margin:6px 0 0;padding:8px"><button class="btn out" style="width:100%;margin:0 0 6px" onclick="copyL('${p.id}')">Copiar link de venda</button><button class="btn out" style="width:100%;margin:0 0 6px" onclick="location.hash='pagar-${p.id}'">Abrir checkout (simular compra)</button><button class="btn out" style="width:100%;margin:0 0 6px" onclick="ckForm('${p.id}')">Customizar checkout</button><button class="btn out" style="width:100%;margin:0 0 6px" onclick="togP('${p.id}',${!p.active})">${p.active ? "Pausar produto" : "Ativar produto"}</button><button class="btn out" style="width:100%;margin:0" onclick="delP('${p.id}')">Apagar produto</button><div style="margin-top:8px;font-size:12px"><a href="#pagar-${p.id}" style="color:#1D4ED8;text-decoration:underline;word-break:break-all">${link(p.id)}</a></div></div>` : ""}</div>`).join("") || '<p class="tag">Ainda não tem produtos.</p>'}</div></div>`;
+};
+function pv(el, id) { const n = [...el.files].map(f => f.name); $("#" + id).textContent = n.length ? "Selecionado (" + n.length + "): " + n.join(", ") : "" }
+async function saveProduct() {
+  const k = S.k, n = v("pn"), p = parseFloat(v("pp")), d = v("pd"), uid = S.user.id;
+  if (!n || !d || !(p >= S.set.min_price)) return toast("Preencha o nome, a descrição e um preço válido (mínimo " + mt(S.set.min_price) + ").");
+  const up = async (b, f) => { const path = uid + "/" + Date.now() + "-" + Math.random().toString(36).slice(2) + "-" + f.name.replace(/[^\w.\-]/g, "_"); const { error } = await sb.storage.from(b).upload(path, f); if (error) throw error; return path };
+  const pub = path => sb.storage.from("covers").getPublicUrl(path).data.publicUrl;
+  try {
+    const row = { owner: uid, kind: k, name: n, description: d, price: p, checkout: {} };
+    if (k == "digital") {
+      const c = $("#fc").files[0], f = $("#ff").files[0];
+      if (!c || !f || f.type != "application/pdf") return toast("Adicione a capa e o ficheiro PDF.");
+      row.cover_url = pub(await up("covers", c)); row.pdf_path = await up("pdfs", f);
+    } else {
+      const ph = [...$("#fp").files], st = parseInt(v("st"));
+      if (ph.length < 3 || !(st >= 1)) return toast("Adicione no mínimo 3 fotos e a quantidade em stock.");
+      row.stock = st; row.photos = []; for (const f of ph) row.photos.push(pub(await up("covers", f))); row.cover_url = row.photos[0];
+    }
+    const { error } = await sb.from("products").insert(row); if (error) return err(error);
+    toast("Produto ativo. O link de venda já está disponível."); render();
+  } catch (e) { toast("Não foi possível enviar os ficheiros: " + e.message) }
+}
+function optsHtml(p) {
+  return `<div style="margin-top:8px"><a href="#pagar-${p.id}" style="color:#1D4ED8;text-decoration:underline;word-break:break-all">Abrir link de venda</a></div><div style="margin-top:6px"><button class="btn out" style="margin:0;padding:6px 14px;display:inline-flex;align-items:center;gap:6px" aria-label="Mais opções" onclick="menu('${p.id}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="12" cy="20" r="2.6"/></svg>Opções</button></div>${S.menu == p.id ? `<div class="card" style="margin:8px 0 0;padding:8px"><button class="btn out" style="width:100%;margin:0 0 6px" onclick="copyL('${p.id}')">Copiar link de venda</button><button class="btn out" style="width:100%;margin:0 0 6px" onclick="ckForm('${p.id}')">Customizar checkout</button><button class="btn out" style="width:100%;margin:0 0 6px" onclick="togP('${p.id}',${!p.active})">${p.active ? "Pausar produto" : "Ativar produto"}</button><button class="btn out" style="width:100%;margin:0" onclick="delP('${p.id}')">Apagar produto</button><div style="margin-top:8px;font-size:12px"><a href="#pagar-${p.id}" style="color:#1D4ED8;text-decoration:underline;word-break:break-all">${link(p.id)}</a></div></div>` : ""}`
+}
+function menu(id) { S.menu = S.menu == id ? 0 : id; render() }
+function fb(l) { const i = document.createElement("textarea"); i.value = l; document.body.appendChild(i); i.select(); try { document.execCommand("copy"); toast("Link copiado.") } catch (e) { toast("Toque no link e copie.") } i.remove() }
+function copyL(id) { const l = link(id); if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(l).then(() => toast("Link copiado."), () => fb(l)); else fb(l) }
+async function togP(id, on) { const { error } = await sb.from("products").update({ active: on }).eq("id", id); if (error) err(error); render() }
+async function delP(id) { if (!confirm("Apagar este produto para sempre?")) return; const { error } = await sb.from("products").delete().eq("id", id); if (error) err(error); render() }
+async function ckForm(id) {
+  const { data: p } = await sb.from("products").select("name,checkout").eq("id", id).single(), k = p.checkout || {};
+  $("#app").innerHTML = `<h1>Customizar checkout</h1><p class="sub">${esc(p.name)}</p><div class="card" style="max-width:520px"><label>Telefone de suporte (WhatsApp)</label><input id="kt" value="${esc(k.tel)}"><label>E-mail de suporte</label><input id="ke" value="${esc(k.em)}"><label>Cor do botão de pagar</label><input id="kc" type="color" value="${esc(k.color || "#0B4F3C")}"><label>Mensagem depois da compra</label><textarea id="km">${esc(k.msg || "Obrigado pela compra!")}</textarea><label>Link de venda</label><a href="#pagar-${id}" style="color:#1D4ED8;text-decoration:underline;word-break:break-all">${link(id)}</a><br><br><button class="btn alt" onclick="saveCk('${id}')">Guardar</button><button class="btn out" onclick="go('produtos')">Voltar</button></div>`;
+}
+async function saveCk(id) { const { error } = await sb.from("products").update({ checkout: { tel: v("kt"), em: v("ke"), color: $("#kc").value, msg: v("km") } }).eq("id", id); if (error) return err(error); toast("Checkout guardado."); go("produtos") }
+
+V.vendas = async () => {
+  const { data } = await sb.from("orders").select("*").eq("seller", S.user.id).order("created_at", { ascending: false });
+  return `<h1>Minhas vendas</h1><div class="card wrap">${(data || []).length ? `<table><tr><th>Data</th><th>Produto</th><th>Comprador</th><th>Recebe</th><th>Estado</th></tr>${data.map(o => { const d = o.delivery || {}; return `<tr><td>${new Date(o.created_at).toLocaleDateString("pt-PT")}</td><td>${esc(o.product_name)}</td><td>${esc(o.buyer_name)}<br><span class="tag">${esc(o.buyer_phone || "")} ${esc(o.buyer_whatsapp ? "WhatsApp " + o.buyer_whatsapp : "")}${o.kind == "fisico" ? "<br>" + esc(d.city) + ", " + esc(d.neighborhood) + ", " + esc(d.address) + "<br>Entrega: " + esc(d.date) + " (" + esc(d.period) + ")" + (/^https?:\/\//.test(d.map || "") ? '<br><a href="' + esc(d.map) + '" target="_blank" rel="noopener">Ver localização</a>' : "") : ""}</span></td><td>${o.status == "paid" ? mt(o.net) : "-"}</td><td><span class="pill ${o.status == "paid" ? "" : "p"}">${o.status == "paid" ? "Pago" : o.status == "pending" ? "A aguardar pagamento" : "Falhado"}</span>${o.status == "paid" && o.kind == "fisico" ? `<br><span class="tag">${o.delivery_status}</span><br>${o.delivery_status == "pendente" ? `<button class="btn out" onclick="setDel('${o.id}','enviado')">Marcar enviado</button>` : o.delivery_status == "enviado" ? `<button class="btn out" onclick="setDel('${o.id}','entregue')">Marcar entregue</button>` : ""}` : ""}</td></tr>` }).join("")}</table>` : '<p class="tag">Ainda não há vendas. Partilhe o link de venda de um produto.</p>'}</div>`;
+};
+async function setDel(id, st) { const { error } = await sb.rpc("set_delivery", { p_order: id, p_status: st }); if (error) err(error); render() }
+
+V.cupoes = async () => {
+  const { data } = await sb.from("coupons").select("*").eq("owner", S.user.id).order("code");
+  return `<h1>Cupões de desconto</h1><div class="two"><div class="card"><label>Código (letras e números)</label><input id="cc2" maxlength="12"><label>Desconto (%)</label><input id="cd" type="number" min="1" max="90"><br><br><button class="btn alt" onclick="addCp()">Criar cupão</button></div><div class="card"><h2>Os seus cupões</h2>${(data || []).map(c => `<div class="row"><span><b>${esc(c.code)}</b> <span class="tag">${c.pct}%</span></span><span><button class="btn out" onclick="togCp('${c.id}',${!c.active})">${c.active ? "Desligar" : "Ligar"}</button><button class="btn out" onclick="delCp('${c.id}')">Apagar</button></span></div>`).join("") || '<p class="tag">Ainda não criou cupões.</p>'}</div></div>`;
+};
+async function addCp() { const { error } = await sb.from("coupons").insert({ owner: S.user.id, code: v("cc2").toUpperCase().replace(/[^A-Z0-9]/g, ""), pct: parseInt(v("cd")) }); if (error) return toast("Código inválido ou repetido (3 a 12 letras/números, desconto de 1 a 90)."); render() }
+async function togCp(id, on) { await sb.from("coupons").update({ active: on }).eq("id", id); render() }
+async function delCp(id) { await sb.from("coupons").delete().eq("id", id); render() }
+
+V.saques = async () => {
+  const [{ data: bal }, { data: wd }] = await Promise.all([sb.rpc("my_balance"), sb.from("withdrawals").select("*").eq("user_id", S.user.id).order("created_at", { ascending: false })]);
+  return `<h1>Saques</h1><p class="sub">Saldo disponível: <b>${mt(bal)}</b>. Saque mínimo: ${mt(S.set.min_withdraw)}. Taxa de saque: ${S.set.withdraw_fee_pct}%.</p><div class="two"><div class="card"><label>Valor a sacar (MT)</label><input id="wv" type="number"><label>Método</label><select id="wm"><option value="mpesa">M-Pesa</option><option value="emola">e-Mola</option><option value="mkesh">mKesh</option></select><label>Número de telefone</label><input id="wn" value="${esc(S.profile && S.profile.payout_phone)}"><br><br><button class="btn alt" onclick="withdraw()">Pedir saque</button><div class="note">Os saques são pagos manualmente pela Zuka Marketing.</div></div><div class="card wrap"><h2>Histórico</h2>${(wd || []).length ? '<table><tr><th>Pedido</th><th>Taxa</th><th>Recebe</th><th>Estado</th></tr>' + wd.map(w => `<tr><td>${mt(w.amount)}<br><span class="tag">${esc(w.method)} ${esc(w.phone)}</span></td><td>${mt(w.fee)}</td><td>${mt(w.net)}</td><td><span class="pill ${w.status == "pago" ? "" : "p"}">${w.status == "pago" ? "Pago" : "Pendente"}</span></td></tr>`).join("") + "</table>" : '<p class="tag">Nenhum saque pedido.</p>'}</div></div>`;
+};
+async function withdraw() { const { error } = await sb.rpc("request_withdrawal", { p_amount: parseFloat(v("wv")), p_method: v("wm"), p_phone: v("wn") }); if (error) return err(error); toast("Saque pedido. Será pago manualmente."); render() }
+
+V.ranking = async () => {
+  const { data } = await sb.from("monthly_ranking").select("*");
+  const ic = ["👑", "🥈", "🥉"], rk = data || [];
+  return `<h1>Ranking de vendedores</h1><p class="sub">Quem mais vendeu este mês.</p>${rk.length ? `<div class="card wrap"><table><tr><th>Posição</th><th>Vendedor</th><th>Vendas</th><th>Total do mês</th></tr>${rk.map((r, i) => `<tr><td>${ic[i] || ""} <b>${i + 1}.º</b></td><td>${esc(r.name)}</td><td>${r.sales}</td><td>${mt(r.total)}</td></tr>`).join("")}</table></div>` : '<div class="card"><p class="tag">Ainda não há vendedores no ranking. O primeiro a vender aparece aqui em 1.º lugar.</p></div>'}`;
+};
+V.perfil = async () => !S.profile ? erroPerfil() : `<h1>Perfil</h1><div class="card" style="max-width:480px"><label>Nome</label><input id="pf" value="${esc(S.profile.name)}"><label>E-mail</label><input value="${esc(S.profile.email)}" disabled><label>Telefone para saques</label><input id="pt" value="${esc(S.profile.payout_phone)}"><label>Cor do aplicativo</label><div style="display:flex;gap:10px;flex-wrap:wrap">${TH.map((t, i) => `<button aria-label="${t[0]}" title="${t[0]}" onclick="setTh(${i})" style="width:38px;height:38px;border-radius:50%;border:3px solid ${(S.profile.theme || 0) == i ? "var(--ink)" : "transparent"};background:${t[1]};cursor:pointer"></button>`).join("")}</div><br><br><button class="btn alt" onclick="saveProfile()">Guardar</button></div>`;
+async function saveProfile() { const { error } = await sb.from("profiles").update({ name: v("pf"), payout_phone: v("pt") }).eq("id", S.user.id); if (error) return err(error); await setUser((await sb.auth.getSession()).data.session); toast("Perfil guardado."); render() }
+
+V.admin = async () => {
+  if (!S.profile || !S.profile.is_admin) return '<h1>Acesso negado</h1><p class="sub">Esta área é só para o administrador.</p>';
+  const [{ data: us }, { data: pe }, { data: wd }, { data: st }] = await Promise.all([
+    sb.from("profiles").select("name,email,created_at").order("created_at", { ascending: false }).limit(100),
+    sb.from("orders").select("*").eq("status", "pending").order("created_at", { ascending: false }),
+    sb.from("withdrawals").select("*, profiles(name)").eq("status", "pendente"),
+    sb.from("settings").select("*").eq("id", 1).single()]);
+  return `<h1>Painel do CEO</h1><div class="stats"><div class="card stat"><span>Contas registadas</span><b>${(us || []).length}</b></div><div class="card stat"><span>Pagamentos por confirmar</span><b>${(pe || []).length}</b></div><div class="card stat"><span>Saques por pagar</span><b>${(wd || []).length}</b></div></div>
+<div class="two"><div class="card"><h2>Números de recebimento e taxa</h2><label>e-Mola</label><input id="se" value="${esc(st.emola_number)}"><label>M-Pesa</label><input id="sm" value="${esc(st.mpesa_number)}"><label>Taxa de venda (%)</label><select id="sf"><option ${st.sale_fee_pct == 8 ? "selected" : ""}>8</option><option ${st.sale_fee_pct == 10 ? "selected" : ""}>10</option></select><br><br><button class="btn alt" onclick="saveSet()">Guardar</button></div>
+<div class="card"><h2>Pagamentos por confirmar</h2>${(pe || []).map(o => `<div class="row"><span>${esc(o.product_name)}<br><span class="tag">${esc(o.buyer_name)} | ${mt(o.gross)} | ${esc(o.method)}</span></span><span><button class="btn out" onclick="admOrd('admin_confirm_order','${o.id}')">Já recebi</button><button class="btn out" onclick="admOrd('admin_cancel_order','${o.id}')">Cancelar</button></span></div>`).join("") || '<p class="tag">Nada por confirmar.</p>'}</div></div>
+<div class="card"><h2>Saques para pagar</h2>${(wd || []).map(w => `<div class="row"><span>${mt(w.net)} para ${esc(w.profiles && w.profiles.name)}<br><span class="tag">${esc(w.method)} ${esc(w.phone)}</span></span><button class="btn out" onclick="admOrd('mark_withdrawal_paid','${w.id}')">Marcar como pago</button></div>`).join("") || '<p class="tag">Nenhum saque por pagar.</p>'}</div>
+<div class="card wrap"><h2>Utilizadores</h2><table><tr><th>Nome</th><th>E-mail</th><th>Desde</th></tr>${(us || []).map(u => `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${new Date(u.created_at).toLocaleDateString("pt-PT")}</td></tr>`).join("")}</table></div>`;
+};
+async function saveSet() { const { error } = await sb.from("settings").update({ emola_number: v("se"), mpesa_number: v("sm"), sale_fee_pct: parseFloat(v("sf")) }).eq("id", 1); if (error) return err(error); await loadSet(); toast("Guardado."); render() }
+async function admOrd(fn, id) { const { error } = await sb.rpc(fn, fn == "mark_withdrawal_paid" ? { p_id: id } : { p_order: id }); if (error) return err(error); toast("Feito."); render() }
+
+/* ---------------- Checkout público (link de venda) ---------------- */
+async function V_checkout(id) {
+  const { data: p } = await sb.from("products").select("*").eq("id", id).maybeSingle();
+  if (!p) return '<div class="auth card"><h1>Produto indisponível</h1><p class="sub">Este link de venda não está ativo.</p></div>';
+  const k = p.checkout || {}, col = esc(k.color || "#0B4F3C");
+  const sup = (k.tel || k.em) ? `<div class="note">Precisa de ajuda? ${k.tel ? "WhatsApp: " + esc(k.tel) : ""} ${k.em ? "E-mail: " + esc(k.em) : ""}</div>` : "";
+  if (S.co && S.co.pid == id) {
+    if (S.co.paid) return `<div class="auth card"><h1>Pagamento recebido</h1><p class="sub">${esc(k.msg || "Obrigado pela compra!")}</p>${p.kind == "digital" ? '<button class="btn alt" onclick="dl()">Baixar o produto (PDF)</button>' : '<p class="sub">O vendedor vai confirmar a entrega para o dia e o local que indicou.</p>'}${sup}</div>`;
+    const o = S.co.o; return `<div class="auth card"><h1>Falta só pagar</h1><p class="sub">Envie <b>${mt(o.amount)}</b> por ${o.method == "emola" ? "e-Mola" : "M-Pesa"} para o número <b>${esc(o.to)}</b>.</p><div class="note">Esta página confirma sozinha quando o pagamento for recebido. Não feche.</div>${sup}</div>`;
+  }
+  return `<div class="auth card" style="max-width:480px"><div class="thumb" style="height:180px;background-image:url('${esc(p.cover_url || "")}')"></div><h1>${esc(p.name)}</h1><p class="sub" style="margin-bottom:8px">${esc(p.description)}</p><div style="font-size:24px;font-weight:800">${mt(p.price)}</div>
+<label>Cupão de desconto (opcional)</label><input id="cc"><label>Seu nome</label><input id="bn">
+${p.kind == "fisico" ? '<label>Telefone para contacto</label><input id="bp"><label>WhatsApp (opcional)</label><input id="bw"><label>Província e cidade</label><input id="bc"><label>Bairro</label><input id="bb"><label>Casa / endereço completo</label><input id="ba"><label>Localização no mapa (opcional)</label><input id="bl" placeholder="Link do Google Maps"><label>Dia em que quer receber</label><input id="bd" type="date"><label>Período</label><select id="bt"><option>Manhã</option><option>Tarde</option></select><label>Observações (opcional)</label><input id="bo">' : '<label>WhatsApp (opcional)</label><input id="bw"><label>Número de chamada (opcional)</label><input id="bp">'}
+<label>Pagar com</label><select id="bm"><option value="emola">e-Mola</option><option value="mpesa">M-Pesa</option></select><br><br><button class="btn" style="width:100%;margin:0;background:${col};color:#fff" onclick="pay('${p.id}','${p.kind}')">Continuar para o pagamento</button>${sup}</div>`;
+}
+async function pay(id, kind) {
+  const name = v("bn"); if (!name) return toast("Escreva o seu nome.");
+  let del = null;
+  if (kind == "fisico") { del = { city: v("bc"), neighborhood: v("bb"), address: v("ba"), map: v("bl"), date: v("bd"), period: v("bt"), notes: v("bo") }; if (!v("bp") || !del.city || !del.neighborhood || !del.address || !del.date) return toast("Preencha o telefone, a cidade, o bairro, a casa e o dia de entrega.") }
+  const method = v("bm"), { data, error } = await sb.rpc("create_order", { p_product: id, p_name: name, p_phone: v("bp") || null, p_whatsapp: v("bw") || null, p_method: method, p_coupon: v("cc") || null, p_delivery: del });
+  if (error) return err(error);
+  const r = data[0]; S.co = { pid: id, paid: false, o: { id: r.o_id, amount: r.o_amount, to: r.o_pay_to, method } };
+  clearInterval(S.poll);
+  S.poll = setInterval(async () => { const { data: s } = await sb.rpc("order_status", { p_order: S.co.o.id }); if (s == "paid") { S.co.paid = true; clearInterval(S.poll); render() } else if (s == "failed") { clearInterval(S.poll); S.co = null; toast("O pagamento falhou. Tente de novo."); render() } }, 5000);
+  render();
+}
+async function dl() {
+  const { data, error } = await sb.functions.invoke("get-download", { body: { order: S.co.o.id } });
+  if (error || !data || !data.url) return toast("Não foi possível baixar agora. Tente outra vez.");
+  window.open(data.url, "_blank");
+}
+
+/* ---------------- Estrutura da página ---------------- */
+async function banner() {
+  const { data } = await sb.from("notifications").select("*").eq("read", false).order("created_at", { ascending: false }).limit(3);
+  return (data || []).map(n => `<div class="card ban"><div><b>${esc(n.text)}</b><div class="tag">${esc(n.product_name)}</div><div>Valor da venda: <b>${mt(n.amount)}</b>. Você recebe: <b>${mt(n.net)}</b></div></div><button class="btn out" onclick="readN('${n.id}')">Fechar</button></div>`).join("");
+}
+async function readN(id) { await sb.from("notifications").update({ read: true }).eq("id", id); render() }
+function navHtml() {
+  const t = [["inicio", "Início"], ["loja", "Loja"], ["produtos", "Cadastrar produto"], ["vendas", "Vendas"], ["cupoes", "Cupões"], ["saques", "Saques"], ["ranking", "Ranking"], ["perfil", "Perfil"]];
+  if (S.profile && S.profile.is_admin) t.push(["admin", "Painel do CEO"]);
+  const items = t.map(x => `<button class="mi ${S.view == x[0] ? "on" : ""}" onclick="go('${x[0]}')">${x[1]}</button>`).join("") + (S.ask ? `<button class="mi" onclick="logout()"><b>Confirmar saída</b></button><button class="mi" onclick="S.ask=0;$('#nav').innerHTML=navHtml()">Cancelar</button>` : `<button class="mi" onclick="S.ask=1;$('#nav').innerHTML=navHtml()">Sair</button>`);
+  return `<button class="dots" aria-label="Menu" onclick="toggleMenu(event)">${DOTS}</button>${S.mo ? `<div class="mp">${items}</div>` : ""}`;
+}
+function toggleMenu(e) { e.stopPropagation(); S.mo = !S.mo; S.ask = 0; $("#nav").innerHTML = navHtml() }
+async function loadFin() {
+  const { data } = await sb.from("orders").select("gross,paid_at").eq("status", "paid").eq("seller", S.user.id);
+  const n = new Date(), d0 = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime(), m0 = new Date(n.getFullYear(), n.getMonth(), 1).getTime();
+  let h = 0, m = 0, t = 0; (data || []).forEach(o => { const g = Number(o.gross), ts = new Date(o.paid_at).getTime(); t += g; if (ts >= d0) h += g; if (ts >= m0) m += g }); S.fin = { h, m, t }
+}
+const PRZ = [[10000, "Pulseira", "#FF5A1F", "Pulseira exclusiva Zuka Marketing"], [50000, "Mini placa", "#1677FF", "Mini placa comemorativa"], [100000, "Placa grande", "#F5B700", "Placa grande gravada com o seu nome"], [250000, "Troféu dourado", "#C026D3", "Troféu dourado para a sua estante"], [500000, "Placa de diamante", "#0EA5A4", "Placa de diamante, edição especial"], [1000000, "Placa lendária", "#DC2626", "O maior prémio da Zuka Marketing"]];
+const MEDAL = c => `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l3 6M16 3l-3 6"/><circle cx="12" cy="15" r="5.5"/><path d="M9.8 15.2l1.6 1.6 3-3.2"/></svg>`;
+function fabHtml() {
+  if (!S.user) return "";
+  const nm = ((S.profile && S.profile.name) || "?").trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+  return `<button class="fb" aria-label="Os meus prémios" onclick="toggleTp(event)">${CUP}</button><button class="fb av" aria-label="Meu perfil" onclick="go('perfil')">${esc(nm)}</button>`;
+}
+function sheetHtml() {
+  const f = S.fin || { h: 0, m: 0, t: 0 }; let next = true;
+  const cards = PRZ.map(x => {
+    const ok = f.t >= x[0], pc = Math.min(100, Math.floor(f.t / x[0] * 100)), isNext = !ok && next; if (!ok) next = false;
+    return `<div style="display:flex;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px;background:var(--card)"><div style="width:92px;flex:none;background:${x[2]}22;display:flex;align-items:center;justify-content:center">${MEDAL(x[2])}</div><div style="padding:14px;flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:17px">${x[1]}</b>${isNext ? '<span class="pill" style="background:#E0EAFF;color:#1D4ED8">Próximo</span>' : ok ? '<span class="pill">Conquistado</span>' : ""}</div><div class="tag" style="font-size:13px;margin:4px 0 8px">${x[3]}</div><div style="height:10px;background:#E5E7EB;border-radius:99px;overflow:hidden"><div style="height:100%;width:${pc}%;background:${x[2]}"></div></div><div style="display:flex;justify-content:space-between;margin-top:6px;font-size:13px"><span class="tag">${pc}% da meta</span><b>${mt(x[0])}</b></div></div></div>`;
+  }).join("");
+  return `<div class="bk" onclick="closeTp()"></div><div class="sh" role="dialog" aria-label="Os meus prémios"><div class="shh"><span style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px"><span style="color:var(--g);display:flex">${CUP}</span>Os meus prémios</span><button class="x" aria-label="Fechar" onclick="closeTp()">✕</button></div><div class="shb"><div class="tag" style="font-weight:700;letter-spacing:.5px">TOTAL FATURADO (MZN)</div><div style="font-size:30px;font-weight:800;letter-spacing:-.5px">${f.t.toLocaleString("pt-PT", { maximumFractionDigits: 2 })}</div><div style="display:flex;gap:24px;margin-top:6px"><span class="tag">Hoje <b style="color:var(--ink)">${mt(f.h)}</b></span><span class="tag">Este mês <b style="color:var(--ink)">${mt(f.m)}</b></span></div></div><div class="shc">${cards}</div><p class="tag" style="text-align:center;padding:0 20px 22px;margin:0">Os prémios são entregues pela equipa Zuka Marketing depois de confirmarmos as vendas.</p></div>`;
+}
+async function toggleTp(e) { e.stopPropagation(); S.tp = !S.tp; if (S.tp) { await loadFin().catch(() => { }) } $("#sheet").innerHTML = S.tp ? sheetHtml() : "" }
+function closeTp() { S.tp = 0; $("#sheet").innerHTML = "" }
+async function render() {
+  applyTheme();
+  const h = location.hash.slice(1), pub = h.startsWith("pagar-");
+  let html;
+  try { html = pub ? await V_checkout(h.slice(6)) : !S.user ? V_login() : await (V[S.view] || V.inicio)() }
+  catch (e) { html = '<div class="card">Ocorreu um erro: ' + esc(e.message) + "</div>" }
+  if (pub && S.user) html = '<button class="btn out" onclick="go(\'produtos\')">← Voltar ao painel</button>' + html;
+  $("#nav").innerHTML = S.user && !pub ? navHtml() : "";
+  $("#bn").innerHTML = S.user && !pub ? await banner().catch(() => "") : "";
+  $("#app").innerHTML = html;
+  document.querySelector("header").style.display = (!S.user && !pub) ? "none" : "flex";
+  if (S.user && !pub) { await loadFin().catch(() => { }); $("#fab").innerHTML = fabHtml() } else $("#fab").innerHTML = "";
+  $("#sheet").innerHTML = S.tp && S.user && !pub ? sheetHtml() : "";
+}
+async function loadSet() { const { data } = await sb.from("settings").select("*").eq("id", 1).single(); if (data) S.set = data }
+(async function init() {
+  if (SUPABASE_URL.startsWith("COLE")) { $("#app").innerHTML = '<div class="card"><h1>Falta ligar à base de dados</h1><p class="sub">Abra este ficheiro num editor de texto e cole o Project URL e a chave anon do Supabase no início do código.</p></div>'; return }
+  await loadSet();
+  const { data } = await sb.auth.getSession(); await setUser(data.session);
+  sb.auth.onAuthStateChange((e, s) => { if (e == "TOKEN_REFRESHED") return; const same = (s && S.user && s.user.id == S.user.id) || (!s && !S.user); if (same) return; setUser(s).then(render) });
+  window.addEventListener("hashchange", () => { clearInterval(S.poll); S.co = S.co && location.hash.slice(1) == "pagar-" + S.co.pid ? S.co : null; render() });
+  document.addEventListener("click", e => { if (S.mo && !e.composedPath().some(n => n.id === "nav")) { S.mo = 0; $("#nav").innerHTML = navHtml() } });
+  setInterval(() => { const b = $("#rs"); if (!b) return; const left = 60 - Math.floor((Date.now() - (S.rt || 0)) / 1000); b.disabled = left > 0; b.style.opacity = left > 0 ? .5 : 1; b.textContent = left > 0 ? "Pedir outro código (" + left + "s)" : "Pedir outro código" }, 1000);
+  setInterval(async () => { if (S.user && !location.hash.startsWith("#pagar-")) { const b = await banner().catch(() => ""); if ($("#bn")) $("#bn").innerHTML = b } }, 20000);
+  render();
+})();
+(function splash() {
+  const s = document.getElementById("splash"); if (!s) return;
+  const end = () => { s.classList.add("out"); setTimeout(() => s.remove(), 700) };
+  if (location.hash.startsWith("#pagar-")) { s.remove(); return }
+  s.addEventListener("click", end); setTimeout(end, 2800);
+})();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => { });
+</script>
+</body>
+</html>
