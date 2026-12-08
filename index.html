@@ -315,7 +315,7 @@ async function payInner(id, kind) {
   render();
 }
 async function dl() {
-  const { data, error } = await sb.functions.invoke("get-download", { body: { order: S.co.o.id } });
+  const { data, error } = await sb.functions.invoke("smooth-endpoint", { body: { order: S.co.o.id } });
   if (error || !data || !data.url) return toast("Não foi possível baixar agora. Tente outra vez.");
   window.open(data.url, "_blank");
 }
