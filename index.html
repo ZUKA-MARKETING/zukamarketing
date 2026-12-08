@@ -283,7 +283,7 @@ async function V_checkout(id) {
     const o = S.co.o; return `<div class="auth card"><h1>Falta só pagar</h1><p class="sub">Envie <b>${mt(o.amount)}</b> por ${o.method == "emola" ? "e-Mola" : "M-Pesa"} para o número <b>${esc(o.to)}</b>.</p><p class="sub">Número com que vai pagar: <b>${esc(o.pp || "")}</b></p><div class="note">Esta página confirma sozinha quando o pagamento for recebido. Não feche.</div>${sup}</div>`;
   }
   return `<div class="auth card" style="max-width:480px"><div class="thumb" style="height:180px;background-image:url('${esc(p.cover_url || "")}')"></div><h1>${esc(p.name)}</h1><p class="sub" style="margin-bottom:8px">${esc(p.description)}</p><div style="font-size:24px;font-weight:800">${mt(p.price)}</div>
-<label>Cupão de desconto (opcional)</label><input id="cc"><label>Seu nome</label><input id="bn">
+<label>Cupão de desconto (opcional)</label><input id="cc"><label>Seu nome</label><input id="bname">
 ${p.kind == "fisico" ? '<label>Telefone para contacto</label><input id="bp"><label>WhatsApp (opcional)</label><input id="bw"><label>Província e cidade</label><input id="bc"><label>Bairro</label><input id="bb"><label>Casa / endereço completo</label><input id="ba"><label>Localização no mapa (opcional)</label><input id="bl" placeholder="Link do Google Maps"><label>Dia em que quer receber</label><input id="bd" type="date"><label>Período</label><select id="bt"><option>Manhã</option><option>Tarde</option></select><label>Observações (opcional)</label><input id="bo">' : '<label>WhatsApp (opcional)</label><input id="bw"><label>Número de chamada (opcional)</label><input id="bp">'}
 <label>Pagar com</label><select id="bm" onchange="payHint()"><option value="emola">e-Mola</option><option value="mpesa">M-Pesa</option></select><label id="bql">Número e-Mola com que vai pagar (86 ou 87)</label><input id="bq" inputmode="tel" placeholder="86 000 0000" autocomplete="tel"><div class="tag" style="margin-top:4px">O pedido de pagamento chega a este número.</div><br><br><button class="btn" style="width:100%;margin:0;background:${col};color:#fff" id="pb" onclick="pay('${p.id}','${p.kind}')">Continuar para o pagamento</button><div id="perr" style="color:#B91C1C;font-size:14px;margin-top:10px;font-weight:600"></div>${sup}</div>`;
 }
@@ -302,7 +302,7 @@ async function pay(id, kind) {
   const b2 = $("#pb"); if (b2) { b2.disabled = false; b2.textContent = old }
 }
 async function payInner(id, kind) {
-  const name = v("bn"); if (!name) return toast("Escreva o seu nome.");
+  const name = v("bname"); if (!name) return toast("Escreva o seu nome.");
   let del = null;
   if (kind == "fisico") { del = { city: v("bc"), neighborhood: v("bb"), address: v("ba"), map: v("bl"), date: v("bd"), period: v("bt"), notes: v("bo") }; if (!v("bp") || !del.city || !del.neighborhood || !del.address || !del.date) return toast("Preencha o telefone, a cidade, o bairro, a casa e o dia de entrega.") }
   const method = v("bm"), pp = payNum(v("bq")), bad = payBad(method, pp); if (bad) return toast(bad);
