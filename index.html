@@ -86,7 +86,7 @@ const link = id => BASE + "#pagar-" + id;
 const TH = [["Verde", "#0B4F3C", "#E3F1EA", "#183328"], ["Azul", "#1D4ED8", "#E0EAFF", "#16264D"], ["Roxo", "#6D28D9", "#EEE5FF", "#2A1B4F"], ["Laranja", "#C2410C", "#FFE9DC", "#4A2410"], ["Vermelho", "#B91C1C", "#FDE2E2", "#4A1A1A"], ["Preto", "#374151", "#E5E7EB", "#2B3038"]];
 function applyTheme() { const t = TH[(S.profile && S.profile.theme) || 0] || TH[0], dk = false, r = document.documentElement.style; r.setProperty("--g", t[1]); r.setProperty("--g2", dk ? t[3] : t[2]) }
 async function setTh(i) { const { error } = await sb.from("profiles").update({ theme: i }).eq("id", S.user.id); if (error) return err(error); S.profile.theme = i; render() }
-function toast(m) { const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = "none", 3500) }
+function toast(m) { const pe = $("#perr"); if (pe) pe.textContent = m; const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = "none", 3500) }
 function go(x) { S.view = x; S.ask = 0; S.menu = 0; S.mo = 0; S.tp = 0; if (location.hash) history.replaceState(null, "", BASE); render() }
 function pwf(id) { return `<div class="pwb"><input id="${id}" type="password"><button type="button" class="eye" aria-label="Mostrar palavra-passe" onclick="eye('${id}',this)">Mostrar</button></div>` }
 function eye(id, b) { const i = $("#" + id), s = i.type == "password"; i.type = s ? "text" : "password"; b.textContent = s ? "Esconder" : "Mostrar"; b.setAttribute("aria-label", s ? "Esconder palavra-passe" : "Mostrar palavra-passe") }
@@ -285,7 +285,7 @@ async function V_checkout(id) {
   return `<div class="auth card" style="max-width:480px"><div class="thumb" style="height:180px;background-image:url('${esc(p.cover_url || "")}')"></div><h1>${esc(p.name)}</h1><p class="sub" style="margin-bottom:8px">${esc(p.description)}</p><div style="font-size:24px;font-weight:800">${mt(p.price)}</div>
 <label>Cupão de desconto (opcional)</label><input id="cc"><label>Seu nome</label><input id="bn">
 ${p.kind == "fisico" ? '<label>Telefone para contacto</label><input id="bp"><label>WhatsApp (opcional)</label><input id="bw"><label>Província e cidade</label><input id="bc"><label>Bairro</label><input id="bb"><label>Casa / endereço completo</label><input id="ba"><label>Localização no mapa (opcional)</label><input id="bl" placeholder="Link do Google Maps"><label>Dia em que quer receber</label><input id="bd" type="date"><label>Período</label><select id="bt"><option>Manhã</option><option>Tarde</option></select><label>Observações (opcional)</label><input id="bo">' : '<label>WhatsApp (opcional)</label><input id="bw"><label>Número de chamada (opcional)</label><input id="bp">'}
-<label>Pagar com</label><select id="bm" onchange="payHint()"><option value="emola">e-Mola</option><option value="mpesa">M-Pesa</option></select><label id="bql">Número e-Mola com que vai pagar (86 ou 87)</label><input id="bq" inputmode="tel" placeholder="86 000 0000" autocomplete="tel"><div class="tag" style="margin-top:4px">O pedido de pagamento chega a este número.</div><br><br><button class="btn" style="width:100%;margin:0;background:${col};color:#fff" onclick="pay('${p.id}','${p.kind}')">Continuar para o pagamento</button>${sup}</div>`;
+<label>Pagar com</label><select id="bm" onchange="payHint()"><option value="emola">e-Mola</option><option value="mpesa">M-Pesa</option></select><label id="bql">Número e-Mola com que vai pagar (86 ou 87)</label><input id="bq" inputmode="tel" placeholder="86 000 0000" autocomplete="tel"><div class="tag" style="margin-top:4px">O pedido de pagamento chega a este número.</div><br><br><button class="btn" style="width:100%;margin:0;background:${col};color:#fff" id="pb" onclick="pay('${p.id}','${p.kind}')">Continuar para o pagamento</button><div id="perr" style="color:#B91C1C;font-size:14px;margin-top:10px;font-weight:600"></div>${sup}</div>`;
 }
 function payNum(x) { let d = String(x || "").replace(/\D/g, ""); if (d.length == 12 && d.startsWith("258")) d = d.slice(3); return d }
 function payBad(m, d) {
@@ -296,6 +296,12 @@ function payBad(m, d) {
 }
 function payHint() { const m = v("bm"); $("#bql").textContent = m == "mpesa" ? "Número M-Pesa com que vai pagar (84 ou 85)" : "Número e-Mola com que vai pagar (86 ou 87)"; $("#bq").placeholder = m == "mpesa" ? "84 000 0000" : "86 000 0000" }
 async function pay(id, kind) {
+  const b = $("#pb"), old = b ? b.textContent : ""; if (b) { b.disabled = true; b.textContent = "A processar..." }
+  const pe = $("#perr"); if (pe) pe.textContent = "";
+  try { await payInner(id, kind) } catch (e) { toast("Erro: " + (e && e.message ? e.message : "tente de novo.")) }
+  const b2 = $("#pb"); if (b2) { b2.disabled = false; b2.textContent = old }
+}
+async function payInner(id, kind) {
   const name = v("bn"); if (!name) return toast("Escreva o seu nome.");
   let del = null;
   if (kind == "fisico") { del = { city: v("bc"), neighborhood: v("bb"), address: v("ba"), map: v("bl"), date: v("bd"), period: v("bt"), notes: v("bo") }; if (!v("bp") || !del.city || !del.neighborhood || !del.address || !del.date) return toast("Preencha o telefone, a cidade, o bairro, a casa e o dia de entrega.") }
