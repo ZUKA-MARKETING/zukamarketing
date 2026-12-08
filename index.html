@@ -265,7 +265,7 @@ V.admin = async () => {
     sb.from("settings").select("*").eq("id", 1).single()]);
   return `<h1>Painel do CEO</h1><div class="stats"><div class="card stat"><span>Contas registadas</span><b>${(us || []).length}</b></div><div class="card stat"><span>Pagamentos por confirmar</span><b>${(pe || []).length}</b></div><div class="card stat"><span>Saques por pagar</span><b>${(wd || []).length}</b></div></div>
 <div class="two"><div class="card"><h2>Números de recebimento e taxa</h2><label>e-Mola</label><input id="se" value="${esc(st.emola_number)}"><label>M-Pesa</label><input id="sm" value="${esc(st.mpesa_number)}"><label>Taxa de venda (%)</label><select id="sf"><option ${st.sale_fee_pct == 8 ? "selected" : ""}>8</option><option ${st.sale_fee_pct == 10 ? "selected" : ""}>10</option></select><br><br><button class="btn alt" onclick="saveSet()">Guardar</button></div>
-<div class="card"><h2>Pagamentos por confirmar</h2>${(pe || []).map(o => `<div class="row"><span>${esc(o.product_name)}<br><span class="tag">${esc(o.buyer_name)} | ${mt(o.gross)} | ${esc(o.method)}</span></span><span><button class="btn out" onclick="admOrd('admin_confirm_order','${o.id}')">Já recebi</button><button class="btn out" onclick="admOrd('admin_cancel_order','${o.id}')">Cancelar</button></span></div>`).join("") || '<p class="tag">Nada por confirmar.</p>'}</div></div>
+<div class="card"><h2>Pagamentos por confirmar</h2>${(pe || []).map(o => `<div class="row"><span>${esc(o.product_name)}<br><span class="tag">${esc(o.buyer_name)} | ${mt(o.gross)} | ${esc(o.method)} | paga com ${esc(o.pay_phone || "-")}</span></span><span><button class="btn out" onclick="admOrd('admin_confirm_order','${o.id}')">Já recebi</button><button class="btn out" onclick="admOrd('admin_cancel_order','${o.id}')">Cancelar</button></span></div>`).join("") || '<p class="tag">Nada por confirmar.</p>'}</div></div>
 <div class="card"><h2>Saques para pagar</h2>${(wd || []).map(w => `<div class="row"><span>${mt(w.net)} para ${esc(w.profiles && w.profiles.name)}<br><span class="tag">${esc(w.method)} ${esc(w.phone)}</span></span><button class="btn out" onclick="admOrd('mark_withdrawal_paid','${w.id}')">Marcar como pago</button></div>`).join("") || '<p class="tag">Nenhum saque por pagar.</p>'}</div>
 <div class="card wrap"><h2>Utilizadores</h2><table><tr><th>Nome</th><th>E-mail</th><th>Desde</th></tr>${(us || []).map(u => `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${new Date(u.created_at).toLocaleDateString("pt-PT")}</td></tr>`).join("")}</table></div>`;
 };
@@ -280,20 +280,30 @@ async function V_checkout(id) {
   const sup = (k.tel || k.em) ? `<div class="note">Precisa de ajuda? ${k.tel ? "WhatsApp: " + esc(k.tel) : ""} ${k.em ? "E-mail: " + esc(k.em) : ""}</div>` : "";
   if (S.co && S.co.pid == id) {
     if (S.co.paid) return `<div class="auth card"><h1>Pagamento recebido</h1><p class="sub">${esc(k.msg || "Obrigado pela compra!")}</p>${p.kind == "digital" ? '<button class="btn alt" onclick="dl()">Baixar o produto (PDF)</button>' : '<p class="sub">O vendedor vai confirmar a entrega para o dia e o local que indicou.</p>'}${sup}</div>`;
-    const o = S.co.o; return `<div class="auth card"><h1>Falta só pagar</h1><p class="sub">Envie <b>${mt(o.amount)}</b> por ${o.method == "emola" ? "e-Mola" : "M-Pesa"} para o número <b>${esc(o.to)}</b>.</p><div class="note">Esta página confirma sozinha quando o pagamento for recebido. Não feche.</div>${sup}</div>`;
+    const o = S.co.o; return `<div class="auth card"><h1>Falta só pagar</h1><p class="sub">Envie <b>${mt(o.amount)}</b> por ${o.method == "emola" ? "e-Mola" : "M-Pesa"} para o número <b>${esc(o.to)}</b>.</p><p class="sub">Número com que vai pagar: <b>${esc(o.pp || "")}</b></p><div class="note">Esta página confirma sozinha quando o pagamento for recebido. Não feche.</div>${sup}</div>`;
   }
   return `<div class="auth card" style="max-width:480px"><div class="thumb" style="height:180px;background-image:url('${esc(p.cover_url || "")}')"></div><h1>${esc(p.name)}</h1><p class="sub" style="margin-bottom:8px">${esc(p.description)}</p><div style="font-size:24px;font-weight:800">${mt(p.price)}</div>
 <label>Cupão de desconto (opcional)</label><input id="cc"><label>Seu nome</label><input id="bn">
 ${p.kind == "fisico" ? '<label>Telefone para contacto</label><input id="bp"><label>WhatsApp (opcional)</label><input id="bw"><label>Província e cidade</label><input id="bc"><label>Bairro</label><input id="bb"><label>Casa / endereço completo</label><input id="ba"><label>Localização no mapa (opcional)</label><input id="bl" placeholder="Link do Google Maps"><label>Dia em que quer receber</label><input id="bd" type="date"><label>Período</label><select id="bt"><option>Manhã</option><option>Tarde</option></select><label>Observações (opcional)</label><input id="bo">' : '<label>WhatsApp (opcional)</label><input id="bw"><label>Número de chamada (opcional)</label><input id="bp">'}
-<label>Pagar com</label><select id="bm"><option value="emola">e-Mola</option><option value="mpesa">M-Pesa</option></select><br><br><button class="btn" style="width:100%;margin:0;background:${col};color:#fff" onclick="pay('${p.id}','${p.kind}')">Continuar para o pagamento</button>${sup}</div>`;
+<label>Pagar com</label><select id="bm" onchange="payHint()"><option value="emola">e-Mola</option><option value="mpesa">M-Pesa</option></select><label id="bql">Número e-Mola com que vai pagar (86 ou 87)</label><input id="bq" inputmode="tel" placeholder="86 000 0000" autocomplete="tel"><div class="tag" style="margin-top:4px">O pedido de pagamento chega a este número.</div><br><br><button class="btn" style="width:100%;margin:0;background:${col};color:#fff" onclick="pay('${p.id}','${p.kind}')">Continuar para o pagamento</button>${sup}</div>`;
 }
+function payNum(x) { let d = String(x || "").replace(/\D/g, ""); if (d.length == 12 && d.startsWith("258")) d = d.slice(3); return d }
+function payBad(m, d) {
+  if (!/^8[2-7][0-9]{7}$/.test(d)) return "Escreva o número de telemóvel com que vai pagar (9 dígitos).";
+  if (m == "mpesa" && !["84", "85"].includes(d.slice(0, 2))) return "Para pagar por M-Pesa use um número Vodacom (começa por 84 ou 85).";
+  if (m == "emola" && !["86", "87"].includes(d.slice(0, 2))) return "Para pagar por e-Mola use um número Movitel (começa por 86 ou 87).";
+  return ""
+}
+function payHint() { const m = v("bm"); $("#bql").textContent = m == "mpesa" ? "Número M-Pesa com que vai pagar (84 ou 85)" : "Número e-Mola com que vai pagar (86 ou 87)"; $("#bq").placeholder = m == "mpesa" ? "84 000 0000" : "86 000 0000" }
 async function pay(id, kind) {
   const name = v("bn"); if (!name) return toast("Escreva o seu nome.");
   let del = null;
   if (kind == "fisico") { del = { city: v("bc"), neighborhood: v("bb"), address: v("ba"), map: v("bl"), date: v("bd"), period: v("bt"), notes: v("bo") }; if (!v("bp") || !del.city || !del.neighborhood || !del.address || !del.date) return toast("Preencha o telefone, a cidade, o bairro, a casa e o dia de entrega.") }
-  const method = v("bm"), { data, error } = await sb.rpc("create_order", { p_product: id, p_name: name, p_phone: v("bp") || null, p_whatsapp: v("bw") || null, p_method: method, p_coupon: v("cc") || null, p_delivery: del });
+  const method = v("bm"), pp = payNum(v("bq")), bad = payBad(method, pp); if (bad) return toast(bad);
+  const { data, error } = await sb.rpc("create_order", { p_product: id, p_name: name, p_phone: v("bp") || null, p_whatsapp: v("bw") || null, p_method: method, p_coupon: v("cc") || null, p_delivery: del });
   if (error) return err(error);
-  const r = data[0]; S.co = { pid: id, paid: false, o: { id: r.o_id, amount: r.o_amount, to: r.o_pay_to, method } };
+  const r = data[0]; const e2 = (await sb.rpc("set_pay_phone", { p_order: r.o_id, p_phone: pp })).error; if (e2) return err(e2);
+  S.co = { pid: id, paid: false, o: { id: r.o_id, amount: r.o_amount, to: r.o_pay_to, method, pp } };
   clearInterval(S.poll);
   S.poll = setInterval(async () => { const { data: s } = await sb.rpc("order_status", { p_order: S.co.o.id }); if (s == "paid") { S.co.paid = true; clearInterval(S.poll); render() } else if (s == "failed") { clearInterval(S.poll); S.co = null; toast("O pagamento falhou. Tente de novo."); render() } }, 5000);
   render();
